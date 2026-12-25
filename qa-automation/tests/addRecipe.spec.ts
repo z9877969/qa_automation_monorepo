@@ -1,32 +1,34 @@
 import { test, expect } from '../fixtures/base';
-
-test.use({
-  storageState: 'playwright/.auth/user.json',
-});
+import { generateRecipe } from './helpers/recipeData';
 
 test('User should successfully create a new recipe', async ({
   addRecipePage,
   authenticatedPage,
 }) => {
-  const recipeTitle = `Test Soup ${Date.now()}`;
+  const recipe = generateRecipe();
 
   await addRecipePage.open();
 
-  await addRecipePage.uploadPhoto('soup.png');
+  await addRecipePage.uploadPhoto(recipe.photo);
 
   await addRecipePage.fillGeneralInformation(
-    recipeTitle,
-    'Delicious homemade soup prepared for automated testing.',
-    '30',
-    '250'
+    recipe.title,
+    recipe.description,
+    recipe.cookingTime,
+    recipe.calories
   );
 
-  await addRecipePage.selectCategory('Soup');
+  await addRecipePage.selectCategory(recipe.category);
 
-  await addRecipePage.addIngredient('Egg', '100g');
+  for (const ingredient of recipe.ingredients) {
+    await addRecipePage.addIngredient(
+      ingredient.name,
+      ingredient.amount
+    );
+  }
 
   await addRecipePage.fillInstructions(
-    'Boil water in a large pot. Add the egg and cook for ten minutes. Mix all ingredients carefully and serve warm.'
+    recipe.instructions
   );
 
   await addRecipePage.publishRecipe();
@@ -38,7 +40,7 @@ test('User should successfully create a new recipe', async ({
 
   await expect(
     authenticatedPage.getByRole('heading', {
-      name: recipeTitle,
+      name: recipe.title,
       exact: true,
     })
   ).toBeVisible();
