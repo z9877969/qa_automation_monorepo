@@ -1,13 +1,11 @@
-import { test, expect } from '../fixtures/base';
+import { test, expect } from '../fixtures';
 import { generateRecipe } from './helpers/recipeData';
 
 test('User should successfully create a new recipe', async ({
   addRecipePage,
   authenticatedPage,
-}) => {
-  const recipe = generateRecipe();
-
-  await addRecipePage.open();
+}, testInfo) => {
+  const recipe = generateRecipe(testInfo.workerIndex);
 
   await addRecipePage.uploadPhoto(recipe.photo);
 

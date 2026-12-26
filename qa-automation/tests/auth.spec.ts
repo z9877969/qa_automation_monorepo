@@ -1,17 +1,17 @@
-import { test, expect } from '../fixtures/base';
+import { test, expect } from '../fixtures';
 
-test('User should be authorized using saved storage state', async ({ page }) => {
-  await page.goto('/');
-
+test('User should be authorized using saved storage state', async ({
+  authenticatedPage,
+}) => {
   await expect(
-    page.getByText('My Profile', { exact: true })
+    authenticatedPage.getByText('My Profile', { exact: true })
   ).toBeVisible();
 
   await expect(
-    page.getByText('Add Recipe', { exact: true })
+    authenticatedPage.getByText('Add Recipe', { exact: true })
   ).toBeVisible();
 
   await expect(
-    page.getByRole('link', { name: 'Log in' })
+    authenticatedPage.getByRole('link', { name: 'Log in' })
   ).toHaveCount(0);
 });

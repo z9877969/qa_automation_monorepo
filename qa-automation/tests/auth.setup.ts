@@ -1,6 +1,10 @@
-import { test as setup } from '../fixtures/base';
-import { expect } from '@playwright/test';
-const authFile = 'playwright/.auth/user.json';
+import { test as setup, expect } from '../fixtures';
+import path from 'node:path';
+
+const authFile = path.join(
+  __dirname,
+  '../playwright/.auth/user.json'
+);
 
 setup('Authenticate user', async ({ page, loginPage }) => {
   const email = process.env.TEST_EMAIL;
@@ -12,6 +16,8 @@ setup('Authenticate user', async ({ page, loginPage }) => {
 
   await loginPage.open();
   await loginPage.login(email, password);
+
+  await page.waitForURL('/');
 
   await expect(
     page.getByText('My Profile', { exact: true })

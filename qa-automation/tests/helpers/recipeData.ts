@@ -1,8 +1,9 @@
 import type { Recipe } from '../../types/recipe';
+import { uniqueRecipeTitle } from './unique-data';
 
-export function generateRecipe(): Recipe {
+export function generateRecipe(workerIndex: number): Recipe {
   return {
-    title: `Test Soup ${Date.now()}`,
+    title: uniqueRecipeTitle(workerIndex),
     description:
       'Delicious homemade soup prepared for automated testing.',
     cookingTime: '30',

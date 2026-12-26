@@ -15,7 +15,7 @@ export default defineConfig({
   reporter: 'html',
 
   use: {
-    baseURL: process.env.BASE_URL,
+    baseURL: process.env.BASE_URL || 'http://localhost:5173',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -33,11 +33,10 @@ export default defineConfig({
 
     {
       name: 'chromium',
-      testIgnore: /locale\.spec\.ts$/,
+      testIgnore: [/locale\.spec\.ts$/, /auth\.setup\.ts$/],
       use: {
         ...devices['Desktop Edge'],
         channel: 'msedge',
-        storageState: 'playwright/.auth/user.json',
       },
       dependencies: ['setup'],
     },
